@@ -1,0 +1,504 @@
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 14px;
+  background: #fff;
+}
+
+.summary-card h3 {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.income-amount {
+  color: green;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.expense-amount {
+  color: red;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.balance-amount {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.add-transaction {
+  border: 1px solid #ddd;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: #fff;
+}
+
+.add-transaction h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+form input,
+form select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+form input[type="text"] {
+  flex: 2;
+}
+
+form input[type="number"] {
+  flex: 1;
+}
+
+form select {
+  flex: 1;
+}
+
+form button {
+  padding: 8px 20px;
+  background: #333;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.transactions {
+  margin-bottom: 24px;
+}
+
+.transactions h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filters select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f5f5f5;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+th {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.delete-btn {
+  padding: 4px 10px;
+  background: #eee;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 12px;
+  color: #333;
+}
+
+.delete-btn:hover {
+  background: #ddd;
+  border-color: #999;
+}
+
+.transactions td.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.transactions tbody:empty::before {
+  content: "No transactions found";
+  display: block;
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  font-style: italic;
+}
+
+/* Confirmation Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+  width: 90%;
+  animation: modalSlideIn 0.2s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-content {
+  padding: 24px;
+}
+
+.modal-content h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #333;
+}
+
+.modal-content p {
+  margin: 0 0 24px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.modal-actions button {
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-cancel {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.modal-cancel:hover {
+  background: #e0e0e0;
+}
+
+.modal-confirm {
+  background: #d32f2f;
+  border: none;
+  color: white;
+}
+
+.modal-confirm:hover {
+  background: #b71c1c;
+}
+
+/* Confirm Dialog Styles */
+.confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confirm-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.confirm-icon {
+  padding: 24px 20px 12px;
+  background: #fff3f3;
+  border-radius: 12px 12px 0 0;
+}
+
+.trash-icon {
+  font-size: 48px;
+  display: block;
+  margin: 0 auto;
+}
+
+.confirm-message {
+  padding: 20px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px 24px;
+}
+
+.confirm-cancel {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirm-cancel:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.confirm-delete {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #d32f2f;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.confirm-delete:hover {
+  background: #b71c1c;
+}
+
+/* Delete Confirm Modal Styles */
+.delete-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.delete-confirm-overlay.fade-in {
+  animation: fadeIn 0.2s ease;
+}
+
+.delete-confirm-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.delete-confirm-icon {
+  padding: 24px 20px 12px;
+  background: #fff3f3;
+  border-radius: 12px 12px 0 0;
+}
+
+.delete-confirm-message {
+  padding: 20px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px 24px;
+}
+
+.delete-confirm-cancel {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-confirm-cancel:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.delete-confirm-delete {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #d32f2f;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-confirm-delete:hover {
+  background: #b71c1c;
+}
+
+.delete-confirm-icon {
+  padding: 24px 20px 12px;
+  background: #fff3f3;
+  border-radius: 12px 12px 0 0;
+}
+
+.delete-confirm-message {
+  padding: 20px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px 24px;
+}
+
+.delete-confirm-cancel {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-confirm-cancel:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.delete-confirm-delete {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #d32f2f;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-confirm-delete:hover {
+  background: #b71c1c;
+}
